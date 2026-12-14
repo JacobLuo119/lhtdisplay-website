@@ -658,7 +658,33 @@
       .quote-form { grid-template-columns:1fr; padding:20px; border-radius:14px; }
       .quote-field.full,.quote-submit { grid-column:1; }
 
-  </style>
+     /* ===== DESKTOP HERO VIDEO FINAL OVERRIDE ===== */
+    @media (min-width: 901px) {
+
+      .hero-video-section {
+        width: min(1440px, calc(100% - 48px)) !important;
+        grid-template-columns: 220px 560px 220px !important;
+        gap: 50px !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+
+      .hero-video-frame {
+        width: 560px !important;
+        max-width: 560px !important;
+      }
+
+      .hero-slogan-left {
+        align-items: flex-start !important;
+        text-align: left !important;
+      }
+
+      .hero-slogan-right {
+        align-items: flex-end !important;
+        text-align: right !important;
+      }
+
+    } </style>
 </head>
 <body>
   <div class="page">
