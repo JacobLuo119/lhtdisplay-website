@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LHT Display Indoor Fine-Pitch LED Display — P0.9–P1.8, 600×337.5mm front-service cabinet, 3840Hz refresh, 2K/4K/8K resolution.">
+  <meta name="robots" content="index, follow">
+  <title>Indoor Fine-Pitch LED Display | LHT Display</title>
+  <style>
+    :root{--bg:#050505;--text:#fff;--muted:#a6a6a6;--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.045);--green:#00E676;--blue:#008CFF;--red:#FF3B30}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(circle at 50% 35%,rgba(255,255,255,.08),transparent 30%),
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+        var(--bg);
+      background-size:auto,56px 56px,56px 56px,auto;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    body.lightbox-open{overflow:hidden}
+    .page{min-height:100vh;display:flex;flex-direction:column;position:relative}
+    .top-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);opacity:.5}
+
+    /* ===== INFO BAR ===== */
+    .info-bar{position:relative;z-index:100;width:100%;border-bottom:1px solid var(--line);background:rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+    .info-bar-inner{width:min(1180px,calc(100% - 48px));min-height:42px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:#a8a8a8}
+    .info-left,.info-right{display:flex;align-items:center;gap:22px}
+    .info-item{display:inline-flex;align-items:center;gap:8px;color:#a8a8a8;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+    .info-item:hover{color:#fff}
+    .info-icon{width:15px;height:15px;flex:0 0 15px;display:block}
+    .info-divider{width:1px;height:14px;background:var(--line)}
+    .info-placeholder{cursor:pointer}
+    #searchTrigger,#languageTrigger,#searchTrigger .info-icon,#languageTrigger .info-icon{color:#666}
+    #searchTrigger:hover,#languageTrigger:hover,#searchTrigger:hover .info-icon,#languageTrigger:hover .info-icon{color:#aaa}
+
+    .search-panel{position:fixed;top:43px;right:0;bottom:0;left:0;z-index:5000;display:none;align-items:flex-start;justify-content:center;padding-top:18px;background:rgba(0,0,0,.96);backdrop-filter:blur(12px)}
+    .search-panel.open{display:flex}
+    .search-box{width:min(680px,calc(100% - 40px));position:relative}
+    .search-box input{width:100%;box-sizing:border-box;padding:18px 58px 18px 20px;border:1px solid rgba(255,255,255,.22);border-radius:2px;background:#111;color:#fff;outline:none;font-size:16px}
+    .search-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aaa;font-size:24px;cursor:pointer}
+
+    .language-menu{position:relative}
+    .language-dropdown{position:fixed;right:max(24px,calc((100vw - 1180px)/2));top:50px;min-width:90px;padding:8px 0;border:1px solid var(--line);background:#0c0c0c;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;z-index:6000}
+    .language-menu.open .language-dropdown{display:block}
+    .language-option{display:block;padding:9px 14px;color:#aaa;text-decoration:none;font-size:12px}
+    .language-option:hover{color:#fff;background:rgba(255,255,255,.05)}
+
+    /* ===== NAV ===== */
+    .main-nav{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:rgba(7,7,7,.88);backdrop-filter:blur(14px)}
+    .main-nav-inner{width:min(1180px,calc(100% - 48px));min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .nav-logo img{display:block;width:126px;height:auto}
+    .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:34px;margin-left:auto}
+    .nav-links > a,.nav-link-btn{position:relative;color:#d2d2d2;text-decoration:none;font-size:13px;letter-spacing:.02em;white-space:nowrap;padding:30px 0;transition:color .2s ease;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .nav-links > a::after,.nav-link-btn::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:#fff;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+    .nav-links > a:hover,.nav-links > a.active,.nav-link-btn:hover,.nav-link-btn.active{color:#fff}
+    .nav-links > a:hover::after,.nav-links > a.active::after,.nav-link-btn:hover::after,.nav-link-btn.active::after{transform:scaleX(1)}
+    .nav-link-btn svg{width:11px;height:11px;display:block;opacity:.7;transition:transform .2s ease}
+    .nav-dropdown.open .nav-link-btn svg{transform:rotate(180deg)}
+    .nav-dropdown{position:relative}
+    .nav-dropdown-menu{position:absolute;left:0;top:calc(100% - 8px);min-width:210px;padding:8px 0;border:1px solid var(--line);background:#0c0c0c;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;z-index:6000}
+    .nav-dropdown.open .nav-dropdown-menu{display:block}
+    .nav-dropdown-menu a{display:block;padding:9px 14px;color:#aaa;text-decoration:none;font-size:12px;white-space:nowrap;transition:color .2s ease,background .2s ease}
+    .nav-dropdown-menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .nav-dropdown-menu .nav-dropdown-divider{height:1px;background:var(--line);margin:6px 0}
+
+    .mobile-menu-toggle{display:none;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.035);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+    .mobile-menu-toggle svg{width:20px;height:20px}
+    .mobile-menu{display:none}
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:18px 0 0}
+    .breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#777}
+    .breadcrumb a{color:#999;text-decoration:none;transition:color .2s ease}
+    .breadcrumb a:hover{color:#fff}
+    .breadcrumb .sep{color:#444}
+    .breadcrumb .current{color:#ddd}
+
+    /* ===== PRODUCT HERO ===== */
+    .product-hero{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:26px 0 60px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:42px;align-items:start}
+
+    .product-media-main{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/10;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      background:#080808;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:zoom-in;
+    }
+    .product-media-main img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      background:#080808;
+    }
+    .product-media-main.is-missing::after{
+      content:attr(data-fallback);
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+      color:#777;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      background:
+        radial-gradient(circle at 50% 45%,rgba(0,230,118,.08),transparent 42%),
+        linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),
+        #080808;
+      background-size:auto,64px 64px,64px 64px,auto;
+    }
+    .media-zoom-hint{
+      position:absolute;
+      right:12px;
+      bottom:12px;
+      z-index:2;
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:999px;
+      background:rgba(0,0,0,.55);
+      color:#ddd;
+      font-size:10px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      backdrop-filter:blur(8px);
+      pointer-events:none;
+    }
+
+    .product-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+    .product-thumb{
+      position:relative;
+      aspect-ratio:16/10;
+      padding:0;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:rgba(255,255,255,.025);
+      overflow:hidden;
+      cursor:pointer;
+      transition:border-color .2s ease,background .2s ease,transform .2s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .product-thumb:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+    .product-thumb.active{border-color:rgba(0,230,118,.65);background:rgba(0,230,118,.06)}
+    .product-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .product-thumb span{
+      position:absolute;
+      left:0;right:0;bottom:0;
+      padding:5px 6px;
+      font-size:9px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#ddd;
+      background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));
+      text-align:left;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .product-thumb.is-missing img{display:none}
+    .product-thumb.is-missing::before{
+      content:attr(data-fallback);
+      font-size:9px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#666;
+      text-align:center;
+      padding:6px;
+    }
+
+    .product-info{padding-top:4px}
+    .product-category{display:inline-flex;align-items:center;gap:8px;color:#999;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+    .product-category-bar{width:4px;height:18px;border-radius:2px;background:var(--green)}
+    .product-info h1{margin:0;font-size:clamp(34px,4vw,52px);line-height:1.03;letter-spacing:-.04em;font-weight:700}
+    .product-lead{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.7;max-width:56ch}
+    .product-highlights{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .product-highlight{font-size:11px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);color:#d0d0d0;white-space:nowrap}
+    .product-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:160px;padding:14px 22px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:#fff;color:#050505}
+    .btn-secondary{color:#fff;border:1px solid var(--line);background:var(--panel)}
+    .product-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+    .product-meta-item{display:flex;flex-direction:column;gap:4px}
+    .product-meta-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#666}
+    .product-meta-value{font-size:13px;color:#ddd;font-weight:600}
+
+    /* ===== SECTIONS ===== */
+    .section{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:20px 0 64px;scroll-margin-top:110px}
+    .section-head{max-width:760px;margin:0 auto 34px;text-align:center}
+    .section-eyebrow{color:#999;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+    .section-head h2{margin:0;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+    .section-head p{max-width:620px;margin:14px auto 0;color:var(--muted);font-size:14px;line-height:1.7}
+
+    /* ===== SPEC TABLE ===== */
+    .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .spec-item{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+    .spec-label{color:#999;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+    .spec-value{color:#fff;font-size:14px;font-weight:600;text-align:right;line-height:1.5}
+
+    /* ===== FEATURE CARDS ===== */
+    .feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .feature-card{padding:22px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:transform .22s ease,border-color .22s ease}
+    .feature-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.26)}
+    .feature-icon{width:34px;height:34px;border-radius:10px;border:1px solid rgba(0,230,118,.32);background:rgba(0,230,118,.08);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:#8dffc0}
+    .feature-icon svg{width:17px;height:17px;display:block}
+    .feature-card h3{margin:0 0 8px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+    .feature-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+
+    /* ===== APPLICATIONS ===== */
+    .app-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .app-tag{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#d6d6d6;font-size:13px}
+
+    /* ===== STRUCTURE GALLERY ===== */
+    .structure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .structure-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+    .structure-visual{
+      position:relative;
+      aspect-ratio:16/10;
+      border-bottom:1px solid var(--line);
+      background:#080808;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:zoom-in;
+      overflow:hidden;
+    }
+    .structure-visual img{width:100%;height:100%;object-fit:cover;display:block}
+    .structure-visual.is-missing::before{
+      content:attr(data-fallback);
+      font-size:10px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:#666;
+      padding:12px;
+      text-align:center;
+      background:
+        radial-gradient(circle at 50% 45%,rgba(255,255,255,.06),transparent 45%),
+        linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),
+        #080808;
+      background-size:auto,48px 48px,48px 48px,auto;
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .structure-visual.is-missing img{display:none}
+    .structure-body{padding:18px}
+    .structure-body h3{margin:0 0 6px;font-size:15px;font-weight:600}
+    .structure-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+    /* ===== RELATED ===== */
+    .related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .related-card{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));text-decoration:none;color:#fff;transition:transform .22s ease,border-color .22s ease}
+    .related-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.26)}
+    .related-media{width:100%;height:110px;border-radius:10px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;color:#666;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+    .related-card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+    .related-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+    /* ===== QUOTE FORM ===== */
+    .quote-section{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:10px 0 90px;scroll-margin-top:120px}
+    .quote-heading{text-align:center;margin-bottom:38px}
+    .quote-eyebrow{color:#999;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+    .quote-heading h2{margin:0;font-size:clamp(34px,4.5vw,56px);line-height:1;letter-spacing:-.04em}
+    .quote-heading p{max-width:620px;margin:14px auto 0;color:var(--muted);line-height:1.7;font-size:15px}
+    .quote-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
+    .quote-field{display:flex;flex-direction:column;gap:8px}
+    .quote-field.full{grid-column:1/-1}
+    .quote-field label{color:#aaa;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .quote-field input,.quote-field select,.quote-field textarea{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(0,0,0,.45);color:#fff;padding:14px 15px;font:inherit;outline:none}
+    .quote-field textarea{min-height:140px;resize:vertical}
+    .quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus{border-color:rgba(255,255,255,.45)}
+    .quote-submit{grid-column:1/-1;display:flex;justify-content:center;margin-top:8px}
+    .quote-submit button{border:0;cursor:pointer;min-width:190px;padding:15px 26px;border-radius:999px;background:#fff;color:#050505;font-weight:700;font-size:14px}
+
+    footer{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:22px 0 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:12px}
+    footer a{color:#aaa;text-decoration:none}
+    footer a:hover{color:#fff}
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:rgba(0,0,0,.92);
+      backdrop-filter:blur(10px);
+    }
+    .lightbox.open{display:flex}
+    .lightbox-content{
+      max-width:min(1200px,92vw);
+      max-height:86vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+    .lightbox img{
+      max-width:100%;
+      max-height:78vh;
+      width:auto;
+      height:auto;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:12px;
+      background:#0a0a0a;
+      object-fit:contain;
+    }
+    .lightbox-caption{
+      color:#bbb;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .lightbox-close{
+      position:absolute;
+      top:20px;
+      right:24px;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      font-size:26px;
+      line-height:1;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .lightbox-close:hover{background:rgba(255,255,255,.14)}
+    .lightbox-nav{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:46px;
+      height:46px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      font-size:30px;
+      line-height:1;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .lightbox-nav:hover{background:rgba(255,255,255,.14)}
+    .lightbox-nav.prev{left:18px}
+    .lightbox-nav.next{right:18px}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1000px){
+      .product-hero{grid-template-columns:1fr;gap:28px}
+      .feature-grid{grid-template-columns:1fr 1fr}
+      .structure-grid{grid-template-columns:1fr}
+      .related-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:900px){
+      .spec-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .info-bar-inner{width:calc(100% - 28px);min-height:66px;padding:7px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;column-gap:16px;row-gap:0;font-size:11px}
+      .info-left,.info-right{display:contents}
+      .info-left .info-divider,.info-right .info-divider{display:none}
+      .info-left .info-item{gap:6px;min-width:0;justify-content:flex-start}
+      .info-left .info-item:first-of-type{grid-column:1;grid-row:2}
+      .info-left .info-item:nth-of-type(2){grid-column:1;grid-row:1}
+      .info-right .info-placeholder{min-width:0;padding:0}
+      #languageTrigger{justify-self:end}
+      #searchTrigger{grid-column:2;grid-row:2;justify-self:end}
+      #searchTrigger span,#languageTrigger span{display:inline}
+      #searchTrigger .info-icon,#languageTrigger .info-icon{width:14px;height:14px}
+      .language-menu{position:static;display:block;grid-column:2;grid-row:1;justify-self:end}
+      .language-dropdown{position:fixed;right:14px;top:4px;min-width:82px;padding:6px 0;z-index:6000}
+      .language-option{padding:8px 12px;white-space:nowrap}
+      .language-dropdown .language-option:first-child{border-radius:6px 6px 0 0}
+      .language-dropdown .language-option:last-child{border-radius:0 0 6px 6px}
+      .info-icon{width:15px;height:15px}
+      .search-panel{inset:0;z-index:5000;padding:10px 14px 0}
+      .search-box{width:100%}
+      .search-box input{padding:15px 52px 15px 16px;font-size:16px}
+      .info-bar{position:relative;z-index:100}
+      .main-nav{position:sticky;top:0}
+      .main-nav-inner{width:calc(100% - 28px);min-height:62px;gap:12px}
+      .nav-logo img{width:108px}
+      .nav-links{display:none}
+      .mobile-menu-toggle{display:inline-flex;margin-left:auto}
+      .mobile-menu{position:absolute;left:0;right:0;top:100%;display:none;padding:8px 14px 14px;border-bottom:1px solid var(--line);background:rgba(7,7,7,.97);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+      .main-nav.mobile-open .mobile-menu{display:block}
+      .mobile-menu a,.mobile-menu .mobile-link-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.07);color:#d2d2d2;text-decoration:none;font-size:14px;background:none;border-left:0;border-right:0;border-top:0;font:inherit;cursor:pointer;text-align:left}
+      .mobile-menu a:last-child{border-bottom:0}
+      .mobile-menu a:hover,.mobile-menu a.active,.mobile-menu .mobile-link-btn:hover{color:#fff}
+      .mobile-sub{display:none;padding:0 0 6px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+      .mobile-sub.open{display:block}
+      .mobile-sub a{min-height:40px;font-size:13px;color:#aaa;border-bottom:0;padding:0 10px}
+      .mobile-link-btn svg{width:12px;height:12px;transition:transform .2s ease}
+      .mobile-link-btn.open svg{transform:rotate(180deg)}
+
+      .breadcrumb-wrap{width:calc(100% - 28px);padding-top:14px}
+      .product-hero{width:calc(100% - 28px);padding:18px 0 42px;gap:22px}
+      .product-thumbs{grid-template-columns:repeat(5,1fr);gap:6px}
+      .product-thumb span{font-size:8px;padding:4px}
+      .product-info h1{font-size:34px}
+      .product-lead{font-size:14px}
+      .product-cta .btn{flex:1 1 auto;min-width:140px}
+      .product-meta{grid-template-columns:1fr;gap:12px}
+      .product-meta-item{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
+      .product-meta-value{text-align:right}
+
+      .section{width:calc(100% - 28px);padding:10px 0 46px}
+      .section-head{margin-bottom:24px}
+      .section-head h2{font-size:32px}
+      .feature-grid{grid-template-columns:1fr}
+      .related-grid{grid-template-columns:1fr}
+      .spec-item{flex-direction:column;gap:6px;padding:14px 16px}
+      .spec-value{text-align:left}
+
+      .quote-section{width:calc(100% - 28px);padding:0 0 64px}
+      .quote-heading{margin-bottom:26px}
+      .quote-heading h2{font-size:36px}
+      .quote-form{grid-template-columns:1fr;padding:20px;border-radius:14px}
+      .quote-field.full,.quote-submit{grid-column:1}
+      footer{flex-direction:column;text-align:center}
+
+      .lightbox{padding:14px}
+      .lightbox-close{top:12px;right:12px;width:38px;height:38px;font-size:22px}
+      .lightbox-nav{width:40px;height:40px;font-size:26px}
+      .lightbox-nav.prev{left:8px}
+      .lightbox-nav.next{right:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-line"></div>
+
+    <div class="info-bar">
+      <div class="info-bar-inner">
+        <div class="info-left">
+          <a class="info-item" href="https://wa.me/8617807065929" target="_blank" rel="noopener" aria-label="WhatsApp +86 17807065929">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.53 0 .2 5.33.2 11.88c0 2.09.55 4.13 1.59 5.92L.1 24l6.35-1.66a11.86 11.86 0 0 0 5.63 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.45-8.41ZM12.09 21.74h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.83 9.83 0 0 1-1.51-5.22C2.2 6.43 6.64 1.99 12.09 1.99c2.64 0 5.12 1.03 6.99 2.91a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>+86 17807065929</span>
+          </a>
+          <span class="info-divider"></span>
+          <a class="info-item" href="mailto:info@lhtdisplay.com" aria-label="Email info@lhtdisplay.com">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/></svg>
+            <span>info@lhtdisplay.com</span>
+          </a>
+        </div>
+        <div class="info-right">
+          <button class="info-item info-placeholder" id="searchTrigger" type="button" aria-label="Search">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21 19.6-4.35-4.35A7.5 7.5 0 1 0 15.25 16L19.6 20.4A1 1 0 0 0 21 19.6ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 5 10.5Z"/></svg>
+            <span>Search</span>
+          </button>
+          <span class="info-divider"></span>
+          <div class="search-panel" id="searchPanel" aria-hidden="true">
+            <div class="search-box">
+              <input id="siteSearch" type="search" placeholder="Search..." aria-label="Search">
+              <button class="search-close" id="searchClose" type="button" aria-label="Close search">×</button>
+            </div>
+          </div>
+          <div class="language-menu" id="languageMenu">
+            <button class="info-item info-placeholder" id="languageTrigger" type="button" aria-label="Language">
+              <span>EN</span>
+              <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+            </button>
+            <div class="language-dropdown">
+              <a class="language-option" href="#" data-lang="EN">English</a>
+              <a class="language-option" href="#" data-lang="CN">中文</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="main-nav-inner">
+        <a class="nav-logo" href="index.html" aria-label="LHT Display home"><img src="assets/logo.png" alt="LHT Display"></a>
+
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About us</a>
+
+          <div class="nav-dropdown" id="navLedMenu">
+            <button class="nav-link-btn active" id="navLedTrigger" type="button" aria-expanded="false" aria-haspopup="true">
+              LED Display
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" id="navLedDropdown">
+              <a href="index.html#led-display">All LED Displays</a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="index.html#led-indoor">Indoor LED Display</a>
+              <a href="index.html#led-outdoor">Outdoor LED Display</a>
+              <a href="index.html#led-rental">Rental Event LED Display</a>
+            </div>
+          </div>
+
+          <a href="index.html#led-module">LED Module</a>
+          <a href="index.html#service">Service</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg id="mobileMenuIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.5h18v2H3v-2Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About us</a>
+
+          <button class="mobile-link-btn" id="mobileLedTrigger" type="button" aria-expanded="false">
+            LED Display
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+          </button>
+          <div class="mobile-sub" id="mobileLedSub">
+            <a href="index.html#led-display">All LED Displays</a>
+            <a href="index.html#led-indoor">Indoor LED Display</a>
+            <a href="index.html#led-outdoor">Outdoor LED Display</a>
+            <a href="index.html#led-rental">Rental Event LED Display</a>
+          </div>
+
+          <a href="index.html#led-module">LED Module</a>
+          <a href="index.html#service">Service</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="index.html#led-display">LED Display</a>
+        <span class="sep">/</span>
+        <a href="index.html#led-indoor">Indoor LED Display</a>
+        <span class="sep">/</span>
+        <span class="current">Indoor Fine-Pitch LED Display</span>
+      </nav>
+    </div>
+
+    <section class="product-hero" aria-labelledby="productTitle">
+      <div class="product-media">
+        <div class="product-media-main" id="productMainMedia" role="button" tabindex="0" aria-label="Click to enlarge image" data-fallback="Main View Image">
+          <img id="productMainImage" src="assets/product-indoor-fine-pitch/main-view.jpg" alt="Indoor Fine-Pitch LED Display Main View">
+          <span class="media-zoom-hint">Click to enlarge</span>
+        </div>
+
+        <div class="product-thumbs" role="tablist" aria-label="Product media thumbnails">
+          <button class="product-thumb active" type="button" data-index="0" data-base="assets/product-indoor-fine-pitch/main-view" data-label="Main View" data-fallback="Main View">
+            <img src="assets/product-indoor-fine-pitch/main-view.jpg" alt="Main View" loading="lazy">
+            <span>Main View</span>
+          </button>
+          <button class="product-thumb" type="button" data-index="1" data-base="assets/product-indoor-fine-pitch/front" data-label="Front" data-fallback="Front">
+            <img src="assets/product-indoor-fine-pitch/front.jpg" alt="Front" loading="lazy">
+            <span>Front</span>
+          </button>
+          <button class="product-thumb" type="button" data-index="2" data-base="assets/product-indoor-fine-pitch/back" data-label="Back" data-fallback="Back">
+            <img src="assets/product-indoor-fine-pitch/back.jpg" alt="Back" loading="lazy">
+            <span>Back</span>
+          </button>
+          <button class="product-thumb" type="button" data-index="3" data-base="assets/product-indoor-fine-pitch/structure" data-label="Structure" data-fallback="Structure">
+            <img src="assets/product-indoor-fine-pitch/structure.jpg" alt="Structure" loading="lazy">
+            <span>Structure</span>
+          </button>
+          <button class="product-thumb" type="button" data-index="4" data-base="assets/product-indoor-fine-pitch/module" data-label="Module" data-fallback="Module">
+            <img src="assets/product-indoor-fine-pitch/module.jpg" alt="Module" loading="lazy">
+            <span>Module</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-category">
+          <span class="product-category-bar"></span>
+          Indoor LED Display
+        </div>
+        <h1 id="productTitle">Indoor Fine-Pitch LED Display</h1>
+        <p class="product-lead">
+          Built for close-viewing indoor environments, this fine-pitch LED display combines a 600×337.5mm 16:9 cabinet,
+          front-service maintenance and 3840Hz refresh for control rooms, studios, meeting spaces and premium retail.
+        </p>
+
+        <div class="product-highlights">
+          <span class="product-highlight">P0.9–P1.8</span>
+          <span class="product-highlight">600×337.5mm Cabinet</span>
+          <span class="product-highlight">3840Hz</span>
+          <span class="product-highlight">Front Service</span>
+          <span class="product-highlight">4.6KG Cabinet</span>
+          <span class="product-highlight">2K / 4K / 8K</span>
+        </div>
+
+        <div class="product-cta">
+          <a class="btn btn-primary" href="#contact">Request a Quote</a>
+          <a class="btn btn-secondary" href="https://wa.me/8617807065929" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+
+        <div class="product-meta">
+          <div class="product-meta-item">
+            <span class="product-meta-label">Brightness</span>
+            <span class="product-meta-value">500–800 nits</span>
+          </div>
+          <div class="product-meta-item">
+            <span class="product-meta-label">Maintenance</span>
+            <span class="product-meta-value">Front Service</span>
+          </div>
+          <div class="product-meta-item">
+            <span class="product-meta-label">IP Rating</span>
+            <span class="product-meta-value">IP31</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specifications" aria-labelledby="specTitle">
+      <div class="section-head">
+        <div class="section-eyebrow">Specifications</div>
+        <h2 id="specTitle">Technical Specifications</h2>
+        <p>Key parameters for the Indoor Fine-Pitch LED Display — exact configuration can be adjusted by pixel pitch and project size.</p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Pixel Pitch</span>
+          <span class="spec-value">P0.9–P1.8</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Module Size</span>
+          <span class="spec-value">300×168.75mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Cabinet Size</span>
+          <span class="spec-value">600×337.5mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Resolution</span>
+          <span class="spec-value">2K / 4K / 8K</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Brightness</span>
+          <span class="spec-value">500–800 nits</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Refresh Rate</span>
+          <span class="spec-value">3840Hz</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Maintenance</span>
+          <span class="spec-value">Front</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">IP Rating</span>
+          <span class="spec-value">IP31</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Power Consumption</span>
+          <span class="spec-value">230–495W/m²</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Weight</span>
+          <span class="spec-value">4.6KG</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="section-head">
+        <div class="section-eyebrow">Product Features</div>
+        <h2 id="featuresTitle">Built for Close-Viewing Performance</h2>
+        <p>Fine-pitch visual quality with practical installation and maintenance advantages for indoor projects.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.2 3.4L12 11.1 5.8 7.7 12 4.3ZM5 9.4l6 3.3v6.9l-6-3.3V9.4Zm8 10.2v-6.9l6-3.3v6.9l-6 3.3Z"/></svg>
+          </div>
+          <h3>Front Service</h3>
+          <p>Front-access maintenance allows module service without rear space, ideal for wall-mounted and narrow-clearance installations.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          </div>
+          <h3>3840Hz High Refresh</h3>
+          <p>High refresh rate delivers smooth motion and clean camera capture, suitable for studios, broadcast and close viewing.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v14H3V5Zm2 2v10h14V7H5Zm2 2h4v2H7V9Zm0 4h6v2H7v-2Zm8-4h2v6h-2V9Z"/></svg>
+          </div>
+          <h3>P0.9–P1.8 Fine Pitch</h3>
+          <p>Fine pixel pitch options bring sharp, seamless imagery at short viewing distances for command centers and meeting rooms.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v12H4V6Zm2 2v8h12V8H6Zm2 2h3v2H8v-2Zm0 4h6v2H8v-2Zm8-4h2v6h-2V10Z"/></svg>
+          </div>
+          <h3>16:9 600×337.5mm Cabinet</h3>
+          <p>Standard 16:9 cabinet ratio with 4.6KG weight simplifies 2K/4K/8K splicing and reduces installation load.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="applications" aria-labelledby="appTitle">
+      <div class="section-head">
+        <div class="section-eyebrow">Applications</div>
+        <h2 id="appTitle">Where It Works</h2>
+        <p>Designed for indoor environments where close-viewing clarity, front maintenance and reliable 24/7 operation matter.</p>
+      </div>
+
+      <div class="app-tags">
+        <span class="app-tag">Control Rooms</span>
+        <span class="app-tag">Broadcast Studios</span>
+        <span class="app-tag">Corporate Meeting Rooms</span>
+        <span class="app-tag">Showrooms &amp; Retail</span>
+        <span class="app-tag">Command Centers</span>
+        <span class="app-tag">Museums &amp; Galleries</span>
+      </div>
+    </section>
+
+    <section class="section" id="structure" aria-labelledby="structureTitle">
+      <div class="section-head">
+        <div class="section-eyebrow">Structure Details</div>
+        <h2 id="structureTitle">Cabinet &amp; Module Design</h2>
+        <p>Clean structure, precise alignment and front-service convenience — built for long-term indoor installations.</p>
+      </div>
+
+      <div class="structure-grid">
+        <article class="structure-card">
+          <div class="structure-visual" role="button" tabindex="0" data-lightbox-index="3" data-fallback="Structure Image">
+            <img src="assets/product-indoor-fine-pitch/structure.jpg" alt="Cabinet Structure" loading="lazy">
+          </div>
+          <div class="structure-body">
+            <h3>600×337.5mm Cabinet</h3>
+            <p>16:9 die-cast cabinet with precise alignment and a lightweight 4.6KG body for faster installation.</p>
+          </div>
+        </article>
+
+        <article class="structure-card">
+          <div class="structure-visual" role="button" tabindex="0" data-lightbox-index="4" data-fallback="Module Image">
+            <img src="assets/product-indoor-fine-pitch/module.jpg" alt="Module Design" loading="lazy">
+          </div>
+          <div class="structure-body">
+            <h3>300×168.75mm Module</h3>
+            <p>Front-service module structure supports quick maintenance while keeping the front surface clean and uniform.</p>
+          </div>
+        </article>
+
+        <article class="structure-card">
+          <div class="structure-visual" role="button" tabindex="0" data-lightbox-index="2" data-fallback="Back Image">
+            <img src="assets/product-indoor-fine-pitch/back.jpg" alt="Rear & Power" loading="lazy">
+          </div>
+          <div class="structure-body">
+            <h3>Efficient Power &amp; Cooling</h3>
+            <p>230–495W/m² power range with stable thermal design for continuous indoor operation.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="relatedTitle">
+      <div class="section-head">
+        <div class="section-eyebrow">Related Products</div>
+        <h2 id="relatedTitle">Explore More LED Displays</h2>
+        <p>Browse other LHT Display categories or return to the full LED Display lineup.</p>
+      </div>
+
+      <div class="related-grid">
+        <a class="related-card" href="index.html#led-indoor">
+          <div class="related-media">Indoor Lineup</div>
+          <h3>Indoor LED Display</h3>
+          <p>Back to indoor fixed, COB and reception display options.</p>
+        </a>
+
+        <a class="related-card" href="index.html#led-outdoor">
+          <div class="related-media">Outdoor Lineup</div>
+          <h3>Outdoor LED Display</h3>
+          <p>High-brightness outdoor billboard, mesh and fixed solutions.</p>
+        </a>
+
+        <a class="related-card" href="index.html#led-rental">
+          <div class="related-media">Rental Lineup</div>
+          <h3>Rental Event LED Display</h3>
+          <p>Fast-lock rental cabinets for stage, concerts and events.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="quote-section" id="contact" aria-labelledby="quoteTitle">
+      <div class="quote-heading">
+        <div class="quote-eyebrow">Start Your Project</div>
+        <h2 id="quoteTitle">Request a Quote</h2>
+        <p>Tell us about your indoor fine-pitch LED display project. We will reply with the right configuration and quotation.</p>
+      </div>
+
+      <form class="quote-form" id="quoteForm">
+        <div class="quote-field">
+          <label for="quoteName">Name *</label>
+          <input id="quoteName" name="name" type="text" required placeholder="Your name">
+        </div>
+        <div class="quote-field">
+          <label for="quoteCompany">Company</label>
+          <input id="quoteCompany" name="company" type="text" placeholder="Company name">
+        </div>
+        <div class="quote-field">
+          <label for="quoteEmail">Business Email *</label>
+          <input id="quoteEmail" name="email" type="email" required placeholder="you@company.com">
+        </div>
+        <div class="quote-field">
+          <label for="quoteWhatsapp">WhatsApp</label>
+          <input id="quoteWhatsapp" name="whatsapp" type="text" placeholder="+86 ...">
+        </div>
+        <div class="quote-field">
+          <label for="quoteCountry">Country / Region</label>
+          <input id="quoteCountry" name="country" type="text" placeholder="Country / Region">
+        </div>
+        <div class="quote-field">
+          <label for="quoteProduct">Product Interest</label>
+          <select id="quoteProduct" name="product">
+            <option value="">Select a product</option>
+            <option selected>Indoor LED Display</option>
+            <option>Outdoor LED Display</option>
+            <option>Rental Event LED Display</option>
+            <option>LED Module</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="quote-field full">
+          <label for="quoteSize">Screen Size / Pixel Pitch</label>
+          <input id="quoteSize" name="size" type="text" placeholder="e.g. 5 × 3 m, P1.25">
+        </div>
+        <div class="quote-field full">
+          <label for="quoteMessage">Project Requirements</label>
+          <textarea id="quoteMessage" name="message" placeholder="Tell us about your application, quantity, installation environment, timeline, or other requirements."></textarea>
+        </div>
+        <div class="quote-submit">
+          <button type="submit">Send Inquiry</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <span>© 2026 LHT Display. All rights reserved.</span>
+      <a href="mailto:info@lhtdisplay.com">info@lhtdisplay.com</a>
+    </footer>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">×</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next image">›</button>
+  </div>
+
+<script>
+(function(){
+  const searchPanel=document.getElementById('searchPanel'),
+        searchTrigger=document.getElementById('searchTrigger'),
+        searchClose=document.getElementById('searchClose'),
+        siteSearch=document.getElementById('siteSearch'),
+        languageMenu=document.getElementById('languageMenu'),
+        languageTrigger=document.getElementById('languageTrigger'),
+        navLedMenu=document.getElementById('navLedMenu'),
+        navLedTrigger=document.getElementById('navLedTrigger'),
+        mobileLedTrigger=document.getElementById('mobileLedTrigger'),
+        mobileLedSub=document.getElementById('mobileLedSub'),
+        mainNav=document.querySelector('.main-nav'),
+        mobileMenuToggle=document.getElementById('mobileMenuToggle'),
+        mobileMenu=document.getElementById('mobileMenu');
+
+  function openSearch(){
+    if(!searchPanel)return;
+    searchPanel.classList.add('open');
+    searchPanel.setAttribute('aria-hidden','false');
+    setTimeout(()=>siteSearch&&siteSearch.focus(),50);
+  }
+  function closeSearch(){
+    if(!searchPanel)return;
+    searchPanel.classList.remove('open');
+    searchPanel.setAttribute('aria-hidden','true');
+  }
+  function closeNavDropdown(){
+    if(navLedMenu)navLedMenu.classList.remove('open');
+    if(navLedTrigger)navLedTrigger.setAttribute('aria-expanded','false');
+  }
+  function closeMobileMenu(){
+    if(!mainNav||!mobileMenuToggle)return;
+    mainNav.classList.remove('mobile-open');
+    mobileMenuToggle.setAttribute('aria-expanded','false');
+    mobileMenuToggle.setAttribute('aria-label','Open navigation menu');
+    if(mobileLedSub)mobileLedSub.classList.remove('open');
+    if(mobileLedTrigger){
+      mobileLedTrigger.classList.remove('open');
+      mobileLedTrigger.setAttribute('aria-expanded','false');
+    }
+  }
+
+  if(searchTrigger)searchTrigger.addEventListener('click',()=>{
+    if(languageMenu)languageMenu.classList.remove('open');
+    closeNavDropdown();
+    openSearch();
+  });
+  if(searchClose)searchClose.addEventListener('click',closeSearch);
+  if(searchPanel)searchPanel.addEventListener('click',e=>{
+    if(e.target===searchPanel)closeSearch();
+  });
+
+  if(mobileMenuToggle)mobileMenuToggle.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=mainNav.classList.toggle('mobile-open');
+    mobileMenuToggle.setAttribute('aria-expanded',String(open));
+    mobileMenuToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  });
+
+  if(mobileLedTrigger)mobileLedTrigger.addEventListener('click',e=>{
+    e.stopPropagation();
+    const open=mobileLedSub.classList.toggle('open');
+    mobileLedTrigger.classList.toggle('open',open);
+    mobileLedTrigger.setAttribute('aria-expanded',String(open));
+  });
+
+  if(mobileMenu)mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    closeMobileMenu();
+  }));
+
+  if(languageTrigger&&languageMenu)languageTrigger.addEventListener('click',e=>{
+    e.stopPropagation();
+    closeSearch();
+    closeNavDropdown();
+    languageMenu.classList.toggle('open');
+  });
+
+  if(navLedTrigger&&navLedMenu)navLedTrigger.addEventListener('click',e=>{
+    e.stopPropagation();
+    closeSearch();
+    if(languageMenu)languageMenu.classList.remove('open');
+    const open=navLedMenu.classList.toggle('open');
+    navLedTrigger.setAttribute('aria-expanded',String(open));
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      closeSearch();
+      if(languageMenu)languageMenu.classList.remove('open');
+      closeNavDropdown();
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener('click',e=>{
+    if(languageMenu&&!languageMenu.contains(e.target))languageMenu.classList.remove('open');
+    if(navLedMenu&&!navLedMenu.contains(e.target))closeNavDropdown();
+    if(mainNav&&mobileMenu&&!mainNav.contains(e.target))closeMobileMenu();
+  });
+
+  document.querySelectorAll('.language-option').forEach(option=>option.addEventListener('click',e=>{
+    e.preventDefault();
+    const lang=option.dataset.lang;
+    if(languageTrigger){
+      const label=languageTrigger.querySelector('span');
+      if(label)label.textContent=lang;
+    }
+    languageMenu&&languageMenu.classList.remove('open');
+    if(lang==='CN')alert('中文版本即将上线。');
+    else alert('English version selected.');
+  }));
+
+  document.querySelectorAll('.nav-dropdown-menu a').forEach(link=>link.addEventListener('click',()=>{
+    closeNavDropdown();
+  }));
+})();
+
+/* ===== PRODUCT GALLERY + LIGHTBOX ===== */
+(function(){
+  const EXTENSIONS=['.jpg','.png','.jpeg','.webp'];
+
+  function tryLoadImage(imgEl, basePath, onDone){
+    let idx=0;
+    function next(){
+      if(idx>=EXTENSIONS.length){
+        onDone(null);
+        return;
+      }
+      const ext=EXTENSIONS[idx++];
+      const test=new Image();
+      test.onload=function(){
+        imgEl.src=test.src;
+        onDone(test.src);
+      };
+      test.onerror=next;
+      test.src=basePath+ext;
+    }
+    next();
+  }
+
+  const gallery=[
+    {base:'assets/product-indoor-fine-pitch/main-view', label:'Main View', alt:'Indoor Fine-Pitch LED Display Main View'},
+    {base:'assets/product-indoor-fine-pitch/front', label:'Front', alt:'Indoor Fine-Pitch LED Display Front'},
+    {base:'assets/product-indoor-fine-pitch/back', label:'Back', alt:'Indoor Fine-Pitch LED Display Back'},
+    {base:'assets/product-indoor-fine-pitch/structure', label:'Structure', alt:'Indoor Fine-Pitch LED Display Structure'},
+    {base:'assets/product-indoor-fine-pitch/module', label:'Module', alt:'Indoor Fine-Pitch LED Display Module'}
+  ];
+
+  const resolvedSources=gallery.map(()=>null);
+  let currentIndex=0;
+
+  const mainMedia=document.getElementById('productMainMedia');
+  const mainImage=document.getElementById('productMainImage');
+  const thumbs=Array.from(document.querySelectorAll('.product-thumb'));
+
+  function updateMainView(index){
+    currentIndex=index;
+    const item=gallery[index];
+
+    thumbs.forEach((btn,i)=>btn.classList.toggle('active',i===index));
+
+    if(mainMedia){
+      mainMedia.classList.remove('is-missing');
+      mainMedia.dataset.fallback=item.label;
+    }
+    if(mainImage){
+      mainImage.alt=item.alt;
+      if(resolvedSources[index]){
+        mainImage.src=resolvedSources[index];
+        mainImage.style.display='block';
+      }else{
+        mainImage.style.display='none';
+      }
+    }
+  }
+
+  thumbs.forEach((btn,i)=>{
+    const img=btn.querySelector('img');
+    const base=btn.dataset.base;
+    const fallback=btn.dataset.fallback||btn.dataset.label;
+
+    tryLoadImage(img, base, function(src){
+      if(src){
+        resolvedSources[i]=src;
+        btn.classList.remove('is-missing');
+        if(i===0) updateMainView(0);
+      }else{
+        resolvedSources[i]=null;
+        btn.classList.add('is-missing');
+        btn.dataset.fallback=fallback;
+        if(i===0){
+          if(mainMedia) mainMedia.classList.add('is-missing');
+          if(mainImage) mainImage.style.display='none';
+        }
+      }
+    });
+
+    btn.addEventListener('click',()=>{
+      updateMainView(i);
+    });
+  });
+
+  /* structure visuals image fallback */
+  document.querySelectorAll('.structure-visual').forEach(el=>{
+    const img=el.querySelector('img');
+    if(!img)return;
+    const base=img.getAttribute('src').replace(/\.(jpg|jpeg|png|webp)$/i,'');
+    tryLoadImage(img, base, function(src){
+      if(!src){
+        el.classList.add('is-missing');
+        img.style.display='none';
+      }
+    });
+  });
+
+  /* lightbox */
+  const lightbox=document.getElementById('lightbox');
+  const lightboxImg=document.getElementById('lightboxImg');
+  const lightboxCaption=document.getElementById('lightboxCaption');
+  const lightboxClose=document.getElementById('lightboxClose');
+  const lightboxPrev=document.getElementById('lightboxPrev');
+  const lightboxNext=document.getElementById('lightboxNext');
+
+  let lightboxIndex=0;
+
+  function renderLightbox(){
+    const item=gallery[lightboxIndex];
+    lightboxCaption.textContent=item.label;
+    lightboxImg.alt=item.alt;
+
+    if(resolvedSources[lightboxIndex]){
+      lightboxImg.src=resolvedSources[lightboxIndex];
+      lightboxImg.style.display='block';
+    }else{
+      lightboxImg.style.display='none';
+    }
+  }
+
+  function openLightbox(index){
+    lightboxIndex=index;
+    renderLightbox();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.classList.add('lightbox-open');
+    lightboxClose&&lightboxClose.focus();
+  }
+
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lightbox-open');
+  }
+
+  function showPrev(){
+    lightboxIndex=(lightboxIndex-1+gallery.length)%gallery.length;
+    renderLightbox();
+  }
+  function showNext(){
+    lightboxIndex=(lightboxIndex+1)%gallery.length;
+    renderLightbox();
+  }
+
+  if(mainMedia){
+    mainMedia.addEventListener('click',()=>openLightbox(currentIndex));
+    mainMedia.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        openLightbox(currentIndex);
+      }
+    });
+  }
+
+  document.querySelectorAll('.structure-visual[data-lightbox-index]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      openLightbox(Number(el.dataset.lightboxIndex)||0);
+    });
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        openLightbox(Number(el.dataset.lightboxIndex)||0);
+      }
+    });
+  });
+
+  if(lightboxClose)lightboxClose.addEventListener('click',closeLightbox);
+  if(lightboxPrev)lightboxPrev.addEventListener('click',e=>{e.stopPropagation();showPrev();});
+  if(lightboxNext)lightboxNext.addEventListener('click',e=>{e.stopPropagation();showNext();});
+
+  if(lightbox)lightbox.addEventListener('click',e=>{
+    if(e.target===lightbox)closeLightbox();
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(!lightbox.classList.contains('open'))return;
+    if(e.key==='Escape')closeLightbox();
+    else if(e.key==='ArrowLeft')showPrev();
+    else if(e.key==='ArrowRight')showNext();
+  });
+})();
+
+/* ===== QUOTE FORM ===== */
+const quoteForm=document.getElementById('quoteForm');
+if(quoteForm)quoteForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(quoteForm);
+  const subject='LHT Display Project Inquiry — Indoor Fine-Pitch LED Display';
+  const body=[
+    `Name: ${data.get('name')||''}`,
+    `Company: ${data.get('company')||''}`,
+    `Email: ${data.get('email')||''}`,
+    `WhatsApp: ${data.get('whatsapp')||''}`,
+    `Country / Region: ${data.get('country')||''}`,
+    `Product Interest: ${data.get('product')||''}`,
+    `Screen Size / Pixel Pitch: ${data.get('size')||''}`,
+    '',
+    `Product Page: Indoor Fine-Pitch LED Display (P0.9–P1.8, 600×337.5mm)`,
+    '',
+    `Project Requirements:\n${data.get('message')||''}`
+  ].join('\n');
+  window.location.href=`mailto:info@lhtdisplay.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
