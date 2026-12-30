@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LHT Display Global Customer Feedback Cases — real feedback videos from USA, Czech Republic, Lebanon, Spain, Hungary, Moldova, Slovenia, United Kingdom, Papua New Guinea and South Korea.">
+  <meta name="robots" content="index, follow">
+  <title>Feedback Case | Video Center | LHT Display</title>
+
+  <link rel="icon" type="image/png" sizes="any" href="assets/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=3">
+  <link rel="shortcut icon" href="assets/favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+  <meta name="application-name" content="LHT Display">
+  <meta name="theme-color" content="#050505">
+
+  <style>
+    :root{--bg:#050505;--text:#fff;--muted:#a6a6a6;--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.045);--green:#00E676;--blue:#008CFF;--red:#FF3B30}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(circle at 50% 35%,rgba(255,255,255,.08),transparent 30%),
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+        var(--bg);
+      background-size:auto,56px 56px,56px 56px,auto;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .page{min-height:100vh;display:flex;flex-direction:column;position:relative}
+    .top-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);opacity:.5}
+
+    /* ===== INFO BAR ===== */
+    .info-bar{position:relative;z-index:100;width:100%;border-bottom:1px solid var(--line);background:rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+    .info-bar-inner{width:min(1180px,calc(100% - 48px));min-height:42px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:#a8a8a8}
+    .info-left,.info-right{display:flex;align-items:center;gap:22px}
+    .info-item{display:inline-flex;align-items:center;gap:8px;color:#a8a8a8;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+    .info-item:hover{color:#fff}
+    .info-icon{width:15px;height:15px;flex:0 0 15px;display:block}
+    .info-divider{width:1px;height:14px;background:var(--line)}
+    .info-placeholder{cursor:pointer}
+    #searchTrigger,#languageTrigger,#searchTrigger .info-icon,#languageTrigger .info-icon{color:#666}
+    #searchTrigger:hover,#languageTrigger:hover,#searchTrigger:hover .info-icon,#languageTrigger:hover .info-icon{color:#aaa}
+
+    .search-panel{position:fixed;top:43px;right:0;bottom:0;left:0;z-index:5000;display:none;align-items:flex-start;justify-content:center;padding-top:18px;background:rgba(0,0,0,.96);backdrop-filter:blur(12px)}
+    .search-panel.open{display:flex}
+    .search-box{width:min(680px,calc(100% - 40px));position:relative}
+    .search-box input{width:100%;box-sizing:border-box;padding:18px 58px 18px 20px;border:1px solid rgba(255,255,255,.22);border-radius:2px;background:#111;color:#fff;outline:none;font-size:16px}
+    .search-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aaa;font-size:24px;cursor:pointer}
+
+    .language-menu{position:relative}
+    .language-dropdown{position:fixed;right:max(24px,calc((100vw - 1180px)/2));top:50px;min-width:90px;padding:8px 0;border:1px solid var(--line);background:#0c0c0c;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;z-index:6000}
+    .language-menu.open .language-dropdown{display:block}
+    .language-option{display:block;padding:9px 14px;color:#aaa;text-decoration:none;font-size:12px}
+    .language-option:hover{color:#fff;background:rgba(255,255,255,.05)}
+
+    /* ===== NAV ===== */
+    .main-nav{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:rgba(7,7,7,.88);backdrop-filter:blur(14px)}
+    .main-nav-inner{width:min(1180px,calc(100% - 48px));min-height:78px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .nav-logo img{display:block;width:126px;height:auto}
+    .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:34px;margin-left:auto}
+    .nav-links > a,.nav-link-btn{position:relative;color:#d2d2d2;text-decoration:none;font-size:13px;letter-spacing:.02em;white-space:nowrap;padding:30px 0;transition:color .2s ease;background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .nav-links > a::after,.nav-link-btn::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:#fff;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+    .nav-links > a:hover,.nav-links > a.active,.nav-link-btn:hover,.nav-link-btn.active{color:#fff}
+    .nav-links > a:hover::after,.nav-links > a.active::after,.nav-link-btn:hover::after,.nav-link-btn.active::after{transform:scaleX(1)}
+    .nav-link-btn svg{width:11px;height:11px;display:block;opacity:.7;transition:transform .2s ease}
+    .nav-dropdown.open .nav-link-btn svg{transform:rotate(180deg)}
+    .nav-dropdown{position:relative}
+    .nav-dropdown-menu{position:absolute;left:0;top:calc(100% - 8px);min-width:230px;padding:8px 0;border:1px solid var(--line);background:#0c0c0c;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;z-index:6000}
+    .nav-dropdown.open .nav-dropdown-menu{display:block}
+    .nav-dropdown-menu a{display:block;padding:9px 14px;color:#aaa;text-decoration:none;font-size:12px;white-space:nowrap;transition:color .2s ease,background .2s ease}
+    .nav-dropdown-menu a:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .nav-dropdown-menu .nav-dropdown-divider{height:1px;background:var(--line);margin:6px 0}
+    .nav-dropdown-group{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#666;padding:7px 14px 4px;display:block}
+    .nav-dropdown-menu a.sub-link{padding-left:24px;color:#999}
+    .nav-dropdown-menu a.sub-link:hover{color:#fff}
+
+    .mobile-menu-toggle{display:none;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.035);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+    .mobile-menu-toggle svg{width:20px;height:20px}
+    .mobile-menu{display:none}
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:18px 0 0}
+    .breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#777}
+    .breadcrumb a{color:#999;text-decoration:none;transition:color .2s ease}
+    .breadcrumb a:hover{color:#fff}
+    .breadcrumb .sep{color:#444}
+    .breadcrumb .current{color:#ddd}
+
+    /* ===== GLOBE HERO ===== */
+    .globe-section{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:26px 0 50px}
+    .globe-heading{max-width:780px;margin:0 auto 34px;text-align:center}
+    .globe-eyebrow{color:#00E676;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+    .globe-heading h1{margin:0;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.04em;font-weight:700}
+    .globe-heading p{max-width:640px;margin:16px auto 0;color:var(--muted);font-size:15px;line-height:1.7}
+
+    .globe-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:stretch}
+
+    .globe-stage-wrap{
+      position:relative;
+      min-height:520px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 50%,rgba(0,230,118,.10),transparent 46%),
+        radial-gradient(circle at 70% 30%,rgba(0,140,255,.08),transparent 40%),
+        linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px),
+        #060908;
+      background-size:auto,auto,48px 48px,48px 48px,auto;
+      box-shadow:0 30px 90px rgba(0,0,0,.45);
+    }
+    #globeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+    #globeCanvas:active{cursor:grabbing}
+
+    .globe-hint{
+      position:absolute;left:16px;bottom:14px;z-index:4;
+      padding:7px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+      background:rgba(0,0,0,.55);color:#cfcfcf;font-size:10px;letter-spacing:.1em;
+      text-transform:uppercase;backdrop-filter:blur(8px);pointer-events:none;
+    }
+    .globe-legend{
+      position:absolute;right:16px;top:14px;z-index:4;display:flex;align-items:center;gap:8px;
+      padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;
+      background:rgba(0,0,0,.5);color:#aaa;font-size:10px;letter-spacing:.08em;
+      text-transform:uppercase;backdrop-filter:blur(8px);pointer-events:none;
+    }
+    .globe-legend-dot{width:7px;height:7px;border-radius:50%;background:#00E676;box-shadow:0 0 10px rgba(0,230,118,.9)}
+
+    .globe-markers{position:absolute;inset:0;z-index:3;pointer-events:none}
+    .globe-marker{
+      position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;
+      display:inline-flex;align-items:center;gap:6px;padding:5px 9px;
+      border:1px solid rgba(0,230,118,.45);border-radius:999px;
+      background:rgba(4,18,12,.82);color:#d8ffe8;font-size:11px;font-weight:600;
+      letter-spacing:.02em;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px);
+      box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35);
+      transition:opacity .2s ease,border-color .2s ease,background .2s ease,transform .2s ease;
+    }
+    .globe-marker::before{content:"";width:6px;height:6px;border-radius:50%;background:#00E676;box-shadow:0 0 10px rgba(0,230,118,.95);flex:0 0 6px}
+    .globe-marker:hover{border-color:#00E676;background:rgba(0,230,118,.16);color:#fff;transform:translate(-50%,-50%) scale(1.06)}
+    .globe-marker.is-back{opacity:0;pointer-events:none}
+
+    .country-panel{
+      display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:22px;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+    }
+    .country-panel h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+    .country-panel p{margin:8px 0 18px;color:var(--muted);font-size:13px;line-height:1.65}
+    .country-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+    .country-link{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+      padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;
+      background:rgba(255,255,255,.025);color:#d6d6d6;text-decoration:none;font-size:13px;
+      font-weight:500;cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease,transform .2s ease;
+      text-align:left;font-family:inherit;
+    }
+    .country-link:hover,.country-link.is-active{border-color:rgba(0,230,118,.45);background:rgba(0,230,118,.08);color:#fff;transform:translateX(3px)}
+    .country-link-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .country-index{
+      width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+      display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#999;flex:0 0 22px;
+    }
+    .country-link:hover .country-index,.country-link.is-active .country-index{border-color:rgba(0,230,118,.55);color:#c9ffe3}
+    .country-arrow{color:#666;font-size:14px;transition:transform .2s ease,color .2s ease}
+    .country-link:hover .country-arrow,.country-link.is-active .country-arrow{color:#fff;transform:translateX(3px)}
+
+    .globe-stats{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+      margin-top:auto;padding-top:18px;border-top:1px solid var(--line);
+    }
+    .globe-stat{padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}
+    .globe-stat strong{display:block;font-size:20px;letter-spacing:-.02em}
+    .globe-stat span{display:block;margin-top:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777}
+
+    .globe-note{
+      margin-top:12px;padding:12px 14px;border:1px solid rgba(0,230,118,.22);border-radius:12px;
+      background:rgba(0,230,118,.05);color:#a9d8c1;font-size:11px;line-height:1.6;
+    }
+    .globe-note strong{display:block;color:#d9ffea;font-size:12px;font-weight:600;margin-bottom:3px}
+
+    /* ===== CASES ===== */
+    .cases-section{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:20px 0 90px}
+    .cases-heading{max-width:760px;margin:0 auto 42px;text-align:center;scroll-margin-top:120px}
+    .cases-eyebrow{color:#999;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:14px}
+    .cases-heading h2{margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+    .cases-heading p{max-width:620px;margin:14px auto 0;color:var(--muted);font-size:14px;line-height:1.7}
+
+    .case-list{display:flex;flex-direction:column;gap:24px}
+    .case-card{
+      position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;
+      border:1px solid var(--line);border-radius:22px;overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+      scroll-margin-top:110px;transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease;
+    }
+    .case-card.is-highlighted{border-color:rgba(0,230,118,.62);box-shadow:0 0 0 1px rgba(0,230,118,.22),0 24px 80px rgba(0,230,118,.10)}
+
+    .case-video-box{
+      position:relative;min-height:340px;background:#070a08;border-right:1px solid var(--line);
+      overflow:hidden;display:flex;align-items:center;justify-content:center;
+    }
+    .case-video-box iframe,.case-video-box video{width:100%;height:100%;min-height:340px;border:0;display:block;object-fit:cover;background:#000}
+    .case-video-placeholder{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:14px;padding:24px;text-align:center;
+      background:radial-gradient(circle at 50% 42%,rgba(0,230,118,.10),transparent 48%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px),#070a08;
+      background-size:auto,56px 56px,56px 56px,auto;
+    }
+    .case-play-ring{
+      width:68px;height:68px;border-radius:50%;border:1px solid rgba(0,230,118,.55);
+      background:rgba(0,230,118,.10);color:#b7ffda;display:flex;align-items:center;justify-content:center;
+      font-size:24px;padding-left:4px;box-shadow:0 0 40px rgba(0,230,118,.18);
+    }
+    .case-video-label{color:#cfcfcf;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    .case-video-sub{color:#777;font-size:12px;max-width:320px;line-height:1.6}
+    .case-video-badge{
+      position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;
+      padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.55);color:#e2e2e2;font-size:10px;letter-spacing:.12em;
+      text-transform:uppercase;backdrop-filter:blur(8px);
+      pointer-events:none;
+      transition:opacity .25s ease,visibility .25s ease,transform .25s ease;
+    }
+    .case-video-box.is-playing .case-video-badge{
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(-6px);
+      pointer-events:none;
+    }
+
+    .case-info{display:flex;flex-direction:column;padding:26px 24px}
+    .case-country-line{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .case-country-bar{width:4px;height:20px;border-radius:2px;background:var(--green)}
+    .case-country{color:#999;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    .case-info h3{margin:0 0 10px;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.025em;font-weight:700}
+    .case-info p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7}
+    .case-quote{
+      margin:4px 0 14px;padding:14px 16px;border-left:2px solid rgba(0,230,118,.55);
+      background:rgba(0,230,118,.045);color:#d6e8de;font-size:13px;line-height:1.65;
+      font-style:italic;border-radius:0 10px 10px 0;
+    }
+    .case-note{
+      margin:0 0 18px;
+      padding:12px 14px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:10px;
+      background:rgba(255,255,255,.025);
+      color:#b9c8c0;
+      font-size:12px;
+      line-height:1.65;
+    }
+    .case-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+    .case-tag{font-size:11px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:#d2d2d2;white-space:nowrap}
+    .case-actions{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;
+      padding-top:16px;border-top:1px solid var(--line);
+    }
+    .case-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:11px 16px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:600;
+      transition:transform .2s ease,background .2s ease,border-color .2s ease;
+    }
+    .case-btn:hover{transform:translateY(-2px)}
+    .case-btn-primary{background:#fff;color:#050505}
+    .case-btn-secondary{color:#fff;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+
+    footer{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:22px 0 30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:12px}
+    footer a{color:#aaa;text-decoration:none}
+    footer a:hover{color:#fff}
+
+    @media (max-width:1000px){
+      .globe-layout{grid-template-columns:1fr}
+      .globe-stage-wrap{min-height:440px}
+      .case-card{grid-template-columns:1fr}
+      .case-video-box{border-right:0;border-bottom:1px solid var(--line);min-height:280px}
+      .case-video-box iframe,.case-video-box video{min-height:280px}
+    }
+    @media (max-width:640px){
+      .info-bar-inner{width:calc(100% - 28px);min-height:66px;padding:7px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;column-gap:16px;row-gap:0;font-size:11px}
+      .info-left,.info-right{display:contents}
+      .info-left .info-divider,.info-right .info-divider{display:none}
+      .info-left .info-item{gap:6px;min-width:0;justify-content:flex-start}
+      .info-left .info-item:first-of-type{grid-column:1;grid-row:2}
+      .info-left .info-item:nth-of-type(2){grid-column:1;grid-row:1}
+      .info-right .info-placeholder{min-width:0;padding:0}
+      #languageTrigger{justify-self:end}
+      #searchTrigger{grid-column:2;grid-row:2;justify-self:end}
+      #searchTrigger span,#languageTrigger span{display:inline}
+      #searchTrigger .info-icon,#languageTrigger .info-icon{width:14px;height:14px}
+      .language-menu{position:static;display:block;grid-column:2;grid-row:1;justify-self:end}
+      .language-dropdown{position:fixed;right:14px;top:4px;min-width:82px;padding:6px 0;z-index:6000}
+      .language-option{padding:8px 12px;white-space:nowrap}
+      .language-dropdown .language-option:first-child{border-radius:6px 6px 0 0}
+      .language-dropdown .language-option:last-child{border-radius:0 0 6px 6px}
+      .info-icon{width:15px;height:15px}
+      .search-panel{inset:0;z-index:5000;padding:10px 14px 0}
+      .search-box{width:100%}
+      .search-box input{padding:15px 52px 15px 16px;font-size:16px}
+      .info-bar{position:relative;z-index:100}
+      .main-nav{position:sticky;top:0}
+      .main-nav-inner{width:calc(100% - 28px);min-height:62px;gap:12px}
+      .nav-logo img{width:108px}
+      .nav-links{display:none}
+      .mobile-menu-toggle{display:inline-flex;margin-left:auto}
+      .mobile-menu{position:absolute;left:0;right:0;top:100%;display:none;padding:8px 14px 14px;border-bottom:1px solid var(--line);background:rgba(7,7,7,.97);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+      .main-nav.mobile-open .mobile-menu{display:block}
+      .mobile-menu a,.mobile-menu .mobile-link-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.07);color:#d2d2d2;text-decoration:none;font-size:14px;background:none;border-left:0;border-right:0;border-top:0;font:inherit;cursor:pointer;text-align:left}
+      .mobile-menu a:last-child{border-bottom:0}
+      .mobile-menu a:hover,.mobile-menu a.active,.mobile-menu .mobile-link-btn:hover{color:#fff}
+      .mobile-sub{display:none;padding:0 0 6px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+      .mobile-sub.open{display:block}
+      .mobile-sub a{min-height:40px;font-size:13px;color:#aaa;border-bottom:0;padding:0 10px}
+      .mobile-sub-label{display:block;padding:8px 10px 2px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#666}
+      .mobile-link-btn svg{width:12px;height:12px;transition:transform .2s ease}
+      .mobile-link-btn.open svg{transform:rotate(180deg)}
+
+      .breadcrumb-wrap{width:calc(100% - 28px);padding-top:14px}
+      .globe-section{width:calc(100% - 28px);padding:18px 0 34px}
+      .globe-heading{margin-bottom:24px}
+      .globe-heading h1{font-size:36px}
+      .globe-heading p{font-size:14px}
+      .globe-stage-wrap{min-height:360px;border-radius:16px}
+      .globe-hint{left:10px;bottom:10px;font-size:9px;padding:6px 9px}
+      .globe-legend{right:10px;top:10px;font-size:9px}
+      .globe-marker{font-size:10px;padding:4px 7px}
+      .country-panel{padding:18px;border-radius:16px}
+      .globe-stats{grid-template-columns:1fr 1fr}
+
+      .cases-section{width:calc(100% - 28px);padding:10px 0 60px}
+      .cases-heading{margin-bottom:28px}
+      .cases-heading h2{font-size:34px}
+      .case-card{border-radius:16px}
+      .case-video-box{min-height:220px}
+      .case-video-box iframe,.case-video-box video{min-height:220px}
+      .case-video-badge{left:10px;top:10px;padding:4px 8px;font-size:9px}
+      .case-info{padding:20px 18px}
+      .case-info h3{font-size:24px}
+      footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-line"></div>
+
+    <!-- INFO BAR -->
+    <div class="info-bar">
+      <div class="info-bar-inner">
+        <div class="info-left">
+          <a class="info-item" href="https://wa.me/8617807065929" target="_blank" rel="noopener" aria-label="WhatsApp +86 17807065929">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.53 0 .2 5.33.2 11.88c0 2.09.55 4.13 1.59 5.92L.1 24l6.35-1.66a11.86 11.86 0 0 0 5.63 1.43h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.45-8.41ZM12.09 21.74h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.77.99 1.01-3.67-.23-.38a9.83 9.83 0 0 1-1.51-5.22C2.2 6.43 6.64 1.99 12.09 1.99c2.64 0 5.12 1.03 6.99 2.91a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>+86 17807065929</span>
+          </a>
+          <span class="info-divider"></span>
+          <a class="info-item" href="mailto:info@lhtdisplay.com" aria-label="Email info@lhtdisplay.com">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/></svg>
+            <span>info@lhtdisplay.com</span>
+          </a>
+        </div>
+        <div class="info-right">
+          <button class="info-item info-placeholder" id="searchTrigger" type="button" aria-label="Search">
+            <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21 19.6-4.35-4.35A7.5 7.5 0 1 0 15.25 16L19.6 20.4A1 1 0 0 0 21 19.6ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 5 10.5Z"/></svg>
+            <span>Search</span>
+          </button>
+          <span class="info-divider"></span>
+          <div class="search-panel" id="searchPanel" aria-hidden="true">
+            <div class="search-box">
+              <input id="siteSearch" type="search" placeholder="Search..." aria-label="Search">
+              <button class="search-close" id="searchClose" type="button" aria-label="Close search">×</button>
+            </div>
+          </div>
+          <div class="language-menu" id="languageMenu">
+            <button class="info-item info-placeholder" id="languageTrigger" type="button" aria-label="Language">
+              <span>EN</span>
+              <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+            </button>
+            <div class="language-dropdown">
+              <a class="language-option" href="#" data-lang="EN">English</a>
+              <a class="language-option" href="#" data-lang="CN">中文</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="main-nav-inner">
+        <a class="nav-logo" href="index.html" aria-label="LHT Display home"><img src="assets/logo.png" alt="LHT Display"></a>
+
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About us</a>
+
+          <div class="nav-dropdown" id="navLedMenu">
+            <button class="nav-link-btn" id="navLedTrigger" type="button" aria-expanded="false" aria-haspopup="true">
+              LED Display
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" id="navLedDropdown">
+              <a href="index.html#led-display">All LED Displays</a>
+              <div class="nav-dropdown-divider"></div>
+              <a href="index.html#led-indoor">Indoor LED Display</a>
+              <a href="index.html#led-outdoor">Outdoor LED Display</a>
+              <a href="index.html#led-rental">Rental Event LED Display</a>
+            </div>
+          </div>
+
+          <a href="index.html#led-module">LED Module</a>
+
+          <div class="nav-dropdown" id="navServiceMenu">
+            <button class="nav-link-btn active" id="navServiceTrigger" type="button" aria-expanded="false" aria-haspopup="true">
+              Service
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" id="navServiceDropdown">
+              <a href="index.html#service">All Services</a>
+              <div class="nav-dropdown-divider"></div>
+              <span class="nav-dropdown-group">Video Center</span>
+              <a class="sub-link" href="index.html#service-led-cabinet">Led Cabinet</a>
+              <a class="sub-link" href="index.html#service-led-screen">Led Screen</a>
+              <a class="sub-link" href="feedback-case.html">Feedback Case</a>
+              <div class="nav-dropdown-divider"></div>
+              <span class="nav-dropdown-group">Blog</span>
+              <a class="sub-link" href="index.html#service-led-faq">LED FAQ</a>
+              <a class="sub-link" href="index.html#service-new-update">New&amp;Update</a>
+              <div class="nav-dropdown-divider"></div>
+              <span class="nav-dropdown-group">Download</span>
+              <a class="sub-link" href="download.html#control-system">Control System</a>
+              <a class="sub-link" href="download.html#app-manual">App Manual</a>
+            </div>
+          </div>
+
+          <a href="index.html#contact">Contact</a>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg id="mobileMenuIcon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.5h18v2H3v-2Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About us</a>
+
+          <button class="mobile-link-btn" id="mobileLedTrigger" type="button" aria-expanded="false">
+            LED Display
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+          </button>
+          <div class="mobile-sub" id="mobileLedSub">
+            <a href="index.html#led-display">All LED Displays</a>
+            <a href="index.html#led-indoor">Indoor LED Display</a>
+            <a href="index.html#led-outdoor">Outdoor LED Display</a>
+            <a href="index.html#led-rental">Rental Event LED Display</a>
+          </div>
+
+          <a href="index.html#led-module">LED Module</a>
+
+          <button class="mobile-link-btn open" id="mobileServiceTrigger" type="button" aria-expanded="true">
+            Service
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m7 9 5 5 5-5 1.4 1.4-6.4 6.4-6.4-6.4L7 9Z"/></svg>
+          </button>
+          <div class="mobile-sub open" id="mobileServiceSub">
+            <a href="index.html#service">All Services</a>
+            <span class="mobile-sub-label">Video Center</span>
+            <a href="index.html#service-led-cabinet">Led Cabinet</a>
+            <a href="index.html#service-led-screen">Led Screen</a>
+            <a class="active" href="feedback-case.html">Feedback Case</a>
+            <span class="mobile-sub-label">Blog</span>
+            <a href="index.html#service-led-faq">LED FAQ</a>
+            <a href="index.html#service-new-update">New&amp;Update</a>
+            <span class="mobile-sub-label">Download</span>
+            <a href="download.html#control-system">Control System</a>
+            <a href="download.html#app-manual">App Manual</a>
+          </div>
+
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="index.html#service">Service</a>
+        <span class="sep">/</span>
+        <a href="index.html#service-video">Video Center</a>
+        <span class="sep">/</span>
+        <span class="current">Feedback Case</span>
+      </nav>
+    </div>
+
+    <!-- GLOBE HERO -->
+    <section class="globe-section" id="feedback-case" aria-labelledby="globeTitle">
+      <div class="globe-heading">
+        <div class="globe-eyebrow">Video Center · Feedback Case</div>
+        <h1 id="globeTitle">Global Customer Feedback</h1>
+        <p>Drag the globe or click a country to jump directly to real feedback videos from LHT Display customers around the world.</p>
+      </div>
+
+      <div class="globe-layout">
+        <div class="globe-stage-wrap" id="globeStage">
+          <canvas id="globeCanvas" aria-label="Interactive 3D globe"></canvas>
+          <div class="globe-markers" id="globeMarkers" aria-hidden="false"></div>
+          <div class="globe-legend"><span class="globe-legend-dot"></span>Click country to view case</div>
+          <div class="globe-hint">Drag to rotate · Click marker to scroll</div>
+        </div>
+
+        <aside class="country-panel">
+          <h2>Feedback Countries</h2>
+          <p>Select a country to jump to its case. Cases are ordered as listed below.</p>
+
+          <ul class="country-list" id="countryList">
+            <li><button class="country-link" type="button" data-country="us"><span class="country-link-left"><span class="country-index">1</span>United States</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="cz"><span class="country-link-left"><span class="country-index">2</span>Czech Republic</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="lb"><span class="country-link-left"><span class="country-index">3</span>Lebanon</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="es"><span class="country-link-left"><span class="country-index">4</span>Spain</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="hu"><span class="country-link-left"><span class="country-index">5</span>Hungary</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="md"><span class="country-link-left"><span class="country-index">6</span>Moldova</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="si"><span class="country-link-left"><span class="country-index">7</span>Slovenia</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="uk"><span class="country-link-left"><span class="country-index">8</span>United Kingdom</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="pg"><span class="country-link-left"><span class="country-index">9</span>Papua New Guinea</span><span class="country-arrow">→</span></button></li>
+            <li><button class="country-link" type="button" data-country="kr"><span class="country-link-left"><span class="country-index">10</span>South Korea</span><span class="country-arrow">→</span></button></li>
+          </ul>
+
+          <div class="globe-stats">
+            <div class="globe-stat"><strong>15+</strong><span>Years Experience</span></div>
+            <div class="globe-stat"><strong>10</strong><span>Countries Shown</span></div>
+          </div>
+
+          <div class="globe-note">
+            <strong>54 countries cooperated worldwide</strong>
+            Only customer-approved cases are displayed here.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section class="cases-section" aria-labelledby="casesTitle">
+      <div class="cases-heading">
+        <div class="cases-eyebrow">Customer Feedback</div>
+        <h2 id="casesTitle">Real Projects. Real Voices.</h2>
+        <p>Feedback videos and project notes from partners and end customers using LHT Display LED screens.</p>
+      </div>
+
+      <div class="case-list">
+        <!-- 1. USA -->
+        <article class="case-card" id="case-us" data-country="us">
+          <div class="case-video-box">
+            <span class="case-video-badge">United States · Feedback</span>
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/0n4dxtT9UNQ?si=3OIcit-29iPjkko4&enablejsapi=1&playsinline=1"
+              title="Indoor and Outdoor Feedbacks from USA"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">United States</span></div>
+            <h3>Indoor and Outdoor Feedbacks from USA</h3>
+            <p>P1.25/ 1.86/ 5</p>
+            <div class="case-quote">“Thanks for having the integrity to be a trustworthy partner.”</div>
+            <div class="case-note">Also we have a best partner in Ohio who can bring full solution to end user, ask for more information.</div>
+            <div class="case-tags">
+              <span class="case-tag">Indoor &amp; Outdoor</span>
+              <span class="case-tag">P1.25 / P1.86 / P5</span>
+              <span class="case-tag">USA</span>
+              <span class="case-tag">Ohio Partner</span>
+            </div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Czech Republic -->
+        <article class="case-card" id="case-cz" data-country="cz">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">Czech Republic · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Czech Republic</span></div>
+            <h3>Indoor SMD LED Display · Czech Republic</h3>
+            <p>Fine-pitch indoor LED screen for showroom and presentation use, with neat cabinet alignment and reliable performance.</p>
+            <div class="case-quote">“The display quality and cabinet finish matched our expectations. Good communication from quotation to delivery.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor SMD</span><span class="case-tag">Fine Pitch</span><span class="case-tag">Showroom</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Lebanon -->
+        <article class="case-card" id="case-lb" data-country="lb">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">Lebanon · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Lebanon</span></div>
+            <h3>Indoor Rental / Event LED Display · Lebanon</h3>
+            <p>Flexible LED display solution for indoor events and commercial display, built for fast setup and reliable playback.</p>
+            <div class="case-quote">“Good brightness and color, easy to assemble. The customer was happy with the final display result.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor</span><span class="case-tag">Event</span><span class="case-tag">Fast Setup</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Spain -->
+        <article class="case-card" id="case-es" data-country="es">
+          <div class="case-video-box">
+            <span class="case-video-badge">Spain · Feedback</span>
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/w1j5KhnLa_Y?si=UjipR2FtqFS6ulaj&enablejsapi=1&playsinline=1"
+              title="Outdoor P6.67 Fixed Installation LED Screen — Madrid"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Spain</span></div>
+            <h3>Outdoor P6.67 Fixed Installation LED Screen</h3>
+            <p>5.76x2.88m Installed in 2023 at the best track in Madrid.</p>
+            <div class="case-quote">“La pantalla es genial. Si alguna vez vienes a Madrid te invito a montar en mi pista de kart.”</div>
+            <div class="case-tags"><span class="case-tag">Outdoor P6.67</span><span class="case-tag">5.76×2.88m</span><span class="case-tag">Fixed Install</span><span class="case-tag">Madrid · 2023</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Hungary (Updated with YouTube video) -->
+        <article class="case-card" id="case-hu" data-country="hu">
+          <div class="case-video-box">
+            <span class="case-video-badge">Hungary · Feedback</span>
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/n-lfQZfOB_4?si=9AMzId3d2-tlTe2N&enablejsapi=1&playsinline=1"
+              title="Outdoor P3.91 Rental Event Screen Feedbacks — Hungary"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Hungary</span></div>
+            <h3>Outdoor P3.91 Rental Event Screen Feedbacks</h3>
+            <p>Outdoor P3.91 rental event LED screen supplied for our Hungarian partner.</p>
+            <div class="case-quote">“It's great! I am waiting to work with it!”</div>
+            <div class="case-note">And then our partner run an excellent business with our product since 2024.</div>
+            <div class="case-tags">
+              <span class="case-tag">Outdoor P3.91</span>
+              <span class="case-tag">Rental Event</span>
+              <span class="case-tag">Hungary</span>
+              <span class="case-tag">Partner Since 2024</span>
+            </div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Moldova -->
+        <article class="case-card" id="case-md" data-country="md">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">Moldova · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Moldova</span></div>
+            <h3>Indoor Fixed LED Screen · Moldova</h3>
+            <p>Indoor LED screen for commercial display, delivered with factory aging test and installation support.</p>
+            <div class="case-quote">“Good product quality and responsive support. The customer is satisfied with the finished screen.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor</span><span class="case-tag">Fixed Install</span><span class="case-tag">Aging Tested</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Slovenia -->
+        <article class="case-card" id="case-si" data-country="si">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">Slovenia · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Slovenia</span></div>
+            <h3>Indoor LED Display · Slovenia</h3>
+            <p>Compact indoor LED display for commercial and presentation applications, with fine cabinet alignment.</p>
+            <div class="case-quote">“The screen image is sharp and the color is consistent. Nice work on the cabinet finish.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor</span><span class="case-tag">Presentation</span><span class="case-tag">Fine Alignment</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. United Kingdom -->
+        <article class="case-card" id="case-uk" data-country="uk">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">United Kingdom · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">United Kingdom</span></div>
+            <h3>Indoor / Event LED Display · UK</h3>
+            <p>LED display for indoor event and commercial use, configured for reliable playback and straightforward setup.</p>
+            <div class="case-quote">“Great visual result and helpful communication. The display performed well for our event.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor</span><span class="case-tag">Event</span><span class="case-tag">Commercial</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Papua New Guinea -->
+        <article class="case-card" id="case-pg" data-country="pg">
+          <div class="case-video-box">
+            <span class="case-video-badge">Papua New Guinea · Feedback</span>
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/OZrSj59uTF0?si=LRAr7exwRzMU5e27&enablejsapi=1&playsinline=1"
+              title="Outdoor P4 in Papua New Guinea"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">Papua New Guinea</span></div>
+            <h3>Outdoor P4 in Papua New Guinea</h3>
+            <p>P4- 6.72x3.84m- Front service</p>
+            <div class="case-quote">“It's crispy clear!”</div>
+            <div class="case-tags">
+              <span class="case-tag">Outdoor P4</span>
+              <span class="case-tag">6.72×3.84m</span>
+              <span class="case-tag">Front Service</span>
+              <span class="case-tag">Papua New Guinea</span>
+            </div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. South Korea -->
+        <article class="case-card" id="case-kr" data-country="kr">
+          <div class="case-video-box" data-youtube-id="">
+            <span class="case-video-badge">South Korea · Feedback</span>
+            <div class="case-video-placeholder">
+              <div class="case-play-ring" aria-hidden="true">▶</div>
+              <div class="case-video-label">Customer Feedback Video</div>
+              <div class="case-video-sub">Video slot ready. Add a YouTube ID to <code>data-youtube-id</code> or replace with a local video.</div>
+            </div>
+          </div>
+          <div class="case-info">
+            <div class="case-country-line"><span class="case-country-bar"></span><span class="case-country">South Korea</span></div>
+            <h3>Indoor Fine-Pitch LED Display · South Korea</h3>
+            <p>High-resolution indoor LED display for commercial and exhibition environments, delivered with strict QC and aging test before shipment.</p>
+            <div class="case-quote">“Very clear image quality and stable performance. The team was satisfied with both the product and the support.”</div>
+            <div class="case-tags"><span class="case-tag">Indoor</span><span class="case-tag">Fine Pitch</span><span class="case-tag">Commercial</span></div>
+            <div class="case-actions">
+              <a class="case-btn case-btn-primary" href="index.html#contact">Request Similar Project</a>
+              <a class="case-btn case-btn-secondary" href="#feedback-case">Back to Globe ↑</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 LHT Display. All rights reserved.</span>
+      <a href="mailto:info@lhtdisplay.com">info@lhtdisplay.com</a>
+    </footer>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    /* ===== COMMON NAV / SEARCH / LANGUAGE ===== */
+    (function(){
+      const searchPanel=document.getElementById('searchPanel'),
+            searchTrigger=document.getElementById('searchTrigger'),
+            searchClose=document.getElementById('searchClose'),
+            siteSearch=document.getElementById('siteSearch'),
+            languageMenu=document.getElementById('languageMenu'),
+            languageTrigger=document.getElementById('languageTrigger'),
+            navLedMenu=document.getElementById('navLedMenu'),
+            navLedTrigger=document.getElementById('navLedTrigger'),
+            navServiceMenu=document.getElementById('navServiceMenu'),
+            navServiceTrigger=document.getElementById('navServiceTrigger'),
+            mobileLedTrigger=document.getElementById('mobileLedTrigger'),
+            mobileLedSub=document.getElementById('mobileLedSub'),
+            mobileServiceTrigger=document.getElementById('mobileServiceTrigger'),
+            mobileServiceSub=document.getElementById('mobileServiceSub'),
+            mainNav=document.querySelector('.main-nav'),
+            mobileMenuToggle=document.getElementById('mobileMenuToggle'),
+            mobileMenu=document.getElementById('mobileMenu');
+
+      function openSearch(){
+        if(!searchPanel)return;
+        searchPanel.classList.add('open');
+        searchPanel.setAttribute('aria-hidden','false');
+        setTimeout(()=>siteSearch&&siteSearch.focus(),50);
+      }
+      function closeSearch(){
+        if(!searchPanel)return;
+        searchPanel.classList.remove('open');
+        searchPanel.setAttribute('aria-hidden','true');
+      }
+      function closeNavDropdowns(){
+        if(navLedMenu)navLedMenu.classList.remove('open');
+        if(navLedTrigger)navLedTrigger.setAttribute('aria-expanded','false');
+        if(navServiceMenu)navServiceMenu.classList.remove('open');
+        if(navServiceTrigger)navServiceTrigger.setAttribute('aria-expanded','false');
+      }
+      function closeMobileMenu(){
+        if(!mainNav||!mobileMenuToggle)return;
+        mainNav.classList.remove('mobile-open');
+        mobileMenuToggle.setAttribute('aria-expanded','false');
+        mobileMenuToggle.setAttribute('aria-label','Open navigation menu');
+        if(mobileLedSub){mobileLedSub.classList.remove('open');mobileLedTrigger&&mobileLedTrigger.classList.remove('open');mobileLedTrigger&&mobileLedTrigger.setAttribute('aria-expanded','false');}
+        if(mobileServiceSub){mobileServiceSub.classList.remove('open');mobileServiceTrigger&&mobileServiceTrigger.classList.remove('open');mobileServiceTrigger&&mobileServiceTrigger.setAttribute('aria-expanded','false');}
+      }
+
+      if(searchTrigger)searchTrigger.addEventListener('click',()=>{if(languageMenu)languageMenu.classList.remove('open');closeNavDropdowns();openSearch();});
+      if(searchClose)searchClose.addEventListener('click',closeSearch);
+      if(searchPanel)searchPanel.addEventListener('click',e=>{if(e.target===searchPanel)closeSearch();});
+
+      if(mobileMenuToggle)mobileMenuToggle.addEventListener('click',e=>{
+        e.stopPropagation();
+        const open=mainNav.classList.toggle('mobile-open');
+        mobileMenuToggle.setAttribute('aria-expanded',String(open));
+        mobileMenuToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      });
+      if(mobileLedTrigger)mobileLedTrigger.addEventListener('click',e=>{
+        e.stopPropagation();
+        const open=mobileLedSub.classList.toggle('open');
+        mobileLedTrigger.classList.toggle('open',open);
+        mobileLedTrigger.setAttribute('aria-expanded',String(open));
+      });
+      if(mobileServiceTrigger)mobileServiceTrigger.addEventListener('click',e=>{
+        e.stopPropagation();
+        const open=mobileServiceSub.classList.toggle('open');
+        mobileServiceTrigger.classList.toggle('open',open);
+        mobileServiceTrigger.setAttribute('aria-expanded',String(open));
+      });
+      if(mobileMenu)mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>closeMobileMenu()));
+
+      if(languageTrigger&&languageMenu)languageTrigger.addEventListener('click',e=>{
+        e.stopPropagation();closeSearch();closeNavDropdowns();languageMenu.classList.toggle('open');
+      });
+      if(navLedTrigger&&navLedMenu)navLedTrigger.addEventListener('click',e=>{
+        e.stopPropagation();closeSearch();if(languageMenu)languageMenu.classList.remove('open');
+        if(navServiceMenu)navServiceMenu.classList.remove('open');if(navServiceTrigger)navServiceTrigger.setAttribute('aria-expanded','false');
+        const open=navLedMenu.classList.toggle('open');navLedTrigger.setAttribute('aria-expanded',String(open));
+      });
+      if(navServiceTrigger&&navServiceMenu)navServiceTrigger.addEventListener('click',e=>{
+        e.stopPropagation();closeSearch();if(languageMenu)languageMenu.classList.remove('open');
+        if(navLedMenu)navLedMenu.classList.remove('open');if(navLedTrigger)navLedTrigger.setAttribute('aria-expanded','false');
+        const open=navServiceMenu.classList.toggle('open');navServiceTrigger.setAttribute('aria-expanded',String(open));
+      });
+
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();if(languageMenu)languageMenu.classList.remove('open');closeNavDropdowns();closeMobileMenu();}});
+      document.addEventListener('click',e=>{
+        if(languageMenu&&!languageMenu.contains(e.target))languageMenu.classList.remove('open');
+        if(navLedMenu&&!navLedMenu.contains(e.target)){navLedMenu.classList.remove('open');navLedTrigger&&navLedTrigger.setAttribute('aria-expanded','false');}
+        if(navServiceMenu&&!navServiceMenu.contains(e.target)){navServiceMenu.classList.remove('open');navServiceTrigger&&navServiceTrigger.setAttribute('aria-expanded','false');}
+        if(mainNav&&mobileMenu&&!mainNav.contains(e.target))closeMobileMenu();
+      });
+      document.querySelectorAll('.language-option').forEach(option=>option.addEventListener('click',e=>{
+        e.preventDefault();
+        const lang=option.dataset.lang;
+        if(languageTrigger){const label=languageTrigger.querySelector('span');if(label)label.textContent=lang;}
+        languageMenu&&languageMenu.classList.remove('open');
+        if(lang==='CN')alert('中文版本即将上线。');else alert('English version selected.');
+      }));
+      document.querySelectorAll('.nav-dropdown-menu a').forEach(link=>link.addEventListener('click',()=>closeNavDropdowns()));
+    })();
+
+    /* ===== YOUTUBE PLAYER STATE: HIDE BADGE WHILE PLAYING ===== */
+    (function(){
+      const boxes=Array.from(document.querySelectorAll('.case-video-box'));
+
+      function ensureApi(iframe){
+        if(!iframe)return;
+        let src=iframe.getAttribute('src')||'';
+        if(!src)return;
+        let changed=false;
+        if(!/[?&]enablejsapi=1/.test(src)){
+          src+=(src.includes('?')?'&':'?')+'enablejsapi=1';
+          changed=true;
+        }
+        if(!/[?&]playsinline=1/.test(src)){
+          src+=(src.includes('?')?'&':'?')+'playsinline=1';
+          changed=true;
+        }
+        if(changed)iframe.setAttribute('src',src);
+      }
+
+      function sendListen(iframe){
+        if(!iframe||!iframe.contentWindow)return;
+        try{
+          iframe.contentWindow.postMessage(JSON.stringify({
+            event:'listening',
+            id:'yt-widget',
+            channel:'widget'
+          }),'*');
+        }catch(err){}
+      }
+
+      function bindIframe(box,iframe){
+        if(!iframe||iframe.dataset.ytBound==='1')return;
+        iframe.dataset.ytBound='1';
+        ensureApi(iframe);
+
+        const ping=()=>sendListen(iframe);
+        iframe.addEventListener('load',()=>{
+          ping();
+          [400,1000,2200].forEach(delay=>setTimeout(ping,delay));
+        });
+        ping();
+      }
+
+      boxes.forEach(box=>{
+        const existingIframe=box.querySelector('iframe');
+        if(existingIframe)bindIframe(box,existingIframe);
+      });
+
+      window.addEventListener('message',function(e){
+        if(!e.origin||!e.origin.includes('youtube'))return;
+
+        let data;
+        try{
+          data=typeof e.data==='string'?JSON.parse(e.data):e.data;
+        }catch(err){return;}
+        if(!data)return;
+
+        let state;
+        if(typeof data.info==='number' && (data.event==='onStateChange'||data.event==='infoDelivery')){
+          state=data.info;
+        }else if(data.info && typeof data.info.playerState==='number'){
+          state=data.info.playerState;
+        }
+        if(typeof state!=='number')return;
+
+        boxes.forEach(box=>{
+          const iframe=box.querySelector('iframe');
+          if(!iframe||e.source!==iframe.contentWindow)return;
+
+          if(state===1){
+            box.classList.add('is-playing');
+          }else if(state===2||state===0){
+            box.classList.remove('is-playing');
+          }
+        });
+      });
+
+      window.LHTBindYoutubeIframe=function(box,iframe){
+        bindIframe(box,iframe);
+      };
+    })();
+
+    /* ===== VIDEO SLOTS: YOUTUBE ID OR PLACEHOLDER ===== */
+    (function(){
+      document.querySelectorAll('.case-video-box').forEach(box=>{
+        const ytId=(box.dataset.youtubeId||'').trim();
+        if(!ytId)return;
+
+        const existingBadge=box.querySelector('.case-video-badge');
+        const badgeText=existingBadge?existingBadge.textContent:'Feedback Video';
+
+        const iframe=document.createElement('iframe');
+        iframe.src=`https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1&playsinline=1`;
+        iframe.title='Customer Feedback Video';
+        iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen=true;
+        iframe.loading='lazy';
+
+        box.innerHTML='';
+
+        const badge=document.createElement('span');
+        badge.className='case-video-badge';
+        badge.textContent=badgeText;
+        box.appendChild(badge);
+        box.appendChild(iframe);
+
+        if(typeof window.LHTBindYoutubeIframe==='function'){
+          window.LHTBindYoutubeIframe(box,iframe);
+        }
+      });
+    })();
+
+    /* ===== FIRST-VERSION DOT-MATRIX 3D GLOBE + 10 COUNTRY MARKERS ===== */
+    (function(){
+      const countries=[
+        {key:'us', name:'United States', lat:39.8283, lon:-98.5795, target:'#case-us', dx:-24, dy:-28},
+        {key:'cz', name:'Czech Republic', lat:49.8175, lon:15.4730, target:'#case-cz', dx:22, dy:-30},
+        {key:'lb', name:'Lebanon', lat:33.8547, lon:35.8623, target:'#case-lb', dx:38, dy:18},
+        {key:'es', name:'Spain', lat:40.4637, lon:-3.7492, target:'#case-es', dx:-44, dy:16},
+        {key:'hu', name:'Hungary', lat:47.1625, lon:19.5033, target:'#case-hu', dx:22, dy:-4},
+        {key:'md', name:'Moldova', lat:47.4116, lon:28.3699, target:'#case-md', dx:54, dy:-20},
+        {key:'si', name:'Slovenia', lat:46.1512, lon:14.9955, target:'#case-si', dx:-30, dy:32},
+        {key:'uk', name:'United Kingdom', lat:55.3781, lon:-3.4360, target:'#case-uk', dx:-58, dy:-22},
+        {key:'pg', name:'Papua New Guinea', lat:-6.314993, lon:143.95555, target:'#case-pg', dx:46, dy:20},
+        {key:'kr', name:'South Korea', lat:35.9078, lon:127.7669, target:'#case-kr', dx:42, dy:-14}
+      ];
+
+      const markerEls={};
+      const markerGroup={};
+      let globeApi=null;
+
+      function scrollToCase(country, rotateFirst){
+        const card=document.querySelector(country.target);
+        if(!card)return;
+
+        document.querySelectorAll('.case-card').forEach(el=>el.classList.remove('is-highlighted'));
+        card.classList.add('is-highlighted');
+        setTimeout(()=>card.classList.remove('is-highlighted'),2200);
+
+        document.querySelectorAll('.country-link').forEach(btn=>btn.classList.toggle('is-active',btn.dataset.country===country.key));
+
+        if(rotateFirst&&globeApi){
+          globeApi.focusCountry(country);
+        }
+
+        setTimeout(()=>{
+          card.scrollIntoView({behavior:'smooth',block:'start'});
+        }, rotateFirst ? 520 : 30);
+      }
+
+      const canvas=document.getElementById('globeCanvas');
+      const stage=document.getElementById('globeStage');
+      const markersLayer=document.getElementById('globeMarkers');
+      if(!canvas||!stage||!markersLayer){return;}
+
+      countries.forEach(c=>{
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='globe-marker is-back';
+        btn.textContent=c.name;
+        btn.setAttribute('aria-label',`View feedback case from ${c.name}`);
+        btn.addEventListener('click',e=>{
+          e.stopPropagation();
+          scrollToCase(c,true);
+        });
+        markersLayer.appendChild(btn);
+        markerEls[c.key]=btn;
+      });
+
+      document.querySelectorAll('.country-link').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const key=btn.dataset.country;
+          const country=countries.find(c=>c.key===key);
+          if(country)scrollToCase(country,true);
+        });
+      });
+
+      if(typeof THREE==='undefined'){
+        canvas.style.display='none';
+        stage.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:12px;text-align:center;padding:20px;">3D globe unavailable. Use the country list on the right to jump to cases.</div>');
+        return;
+      }
+
+      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.setClearColor(0x000000,0);
+
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+      camera.position.set(0,0,3.15);
+
+      const earthGroup=new THREE.Group();
+      earthGroup.rotation.order='YXZ';
+      scene.add(earthGroup);
+
+      const baseGeo=new THREE.SphereGeometry(0.995,64,64);
+      const baseMat=new THREE.MeshBasicMaterial({color:0x050a08});
+      earthGroup.add(new THREE.Mesh(baseGeo,baseMat));
+
+      const wireGeo=new THREE.SphereGeometry(1.006,36,18);
+      const wireMat=new THREE.MeshBasicMaterial({color:0x9effd0,wireframe:true,transparent:true,opacity:0.055});
+      earthGroup.add(new THREE.Mesh(wireGeo,wireMat));
+
+      const atmoGeo=new THREE.SphereGeometry(1.13,64,64);
+      const atmoMat=new THREE.MeshBasicMaterial({color:0x00E676,transparent:true,opacity:0.055,side:THREE.BackSide});
+      earthGroup.add(new THREE.Mesh(atmoGeo,atmoMat));
+
+      function buildLandMask(){
+        const W=1024,H=512;
+        const c=document.createElement('canvas');
+        c.width=W;c.height=H;
+        const ctx=c.getContext('2d');
+        ctx.fillStyle='#000';
+        ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';
+
+        function poly(points){
+          ctx.beginPath();
+          points.forEach((pt,i)=>{
+            const x=((pt[0]+180)/360)*W;
+            const y=((90-pt[1])/180)*H;
+            if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          });
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        poly([[-168,65],[-140,70],[-95,72],[-60,50],[-75,25],[-100,15],[-118,30],[-130,55]]);
+        poly([[-81,12],[-50,0],[-35,-10],[-55,-55],[-75,-50],[-80,-20]]);
+        poly([[-10,36],[0,43],[10,38],[25,36],[40,45],[40,68],[20,70],[-5,60]]);
+        poly([[-17,35],[10,37],[35,30],[51,12],[40,-20],[20,-35],[10,-30],[-10,5]]);
+        poly([[40,68],[70,75],[140,70],[160,60],[145,35],[120,20],[100,5],[70,20],[45,35]]);
+        poly([[113,-22],[130,-12],[153,-25],[145,-39],[120,-35]]);
+        poly([[-50,60],[-20,70],[-25,82],[-50,80]]);
+        poly([[-75,18],[-65,20],[-60,10],[-80,8]]);
+        poly([[166,-46],[178,-38],[174,-35],[166,-42]]);
+        poly([[131,-1],[141,-3],[150,-6],[148,-10],[138,-9],[132,-5]]);
+        poly([[125,34],[130,35],[129,39],[125,38]]);
+
+        return {canvas:c,width:W,height:H};
+      }
+
+      const landMask=buildLandMask();
+      const maskCtx=landMask.canvas.getContext('2d');
+      const maskData=maskCtx.getImageData(0,0,landMask.width,landMask.height).data;
+
+      function isLand(lat,lon){
+        const x=Math.floor(((lon+180)/360)*landMask.width);
+        const y=Math.floor(((90-lat)/180)*landMask.height);
+        const idx=(y*landMask.width+x)*4;
+        return maskData[idx]>128;
+      }
+
+      const dotPositions=[];
+      const latStep=1.7, lonStep=1.7;
+      for(let lat=-84;lat<=84;lat+=latStep){
+        const latRad=lat*Math.PI/180;
+        for(let lon=-180;lon<180;lon+=lonStep){
+          if(!isLand(lat,lon))continue;
+          const phi=(90-lat)*Math.PI/180;
+          const theta=(lon+180)*Math.PI/180;
+          const r=1.008;
+          dotPositions.push(
+            -r*Math.sin(phi)*Math.cos(theta),
+             r*Math.cos(phi),
+             r*Math.sin(phi)*Math.sin(theta)
+          );
+        }
+      }
+
+      const dotGeo=new THREE.BufferGeometry();
+      dotGeo.setAttribute('position',new THREE.Float32BufferAttribute(dotPositions,3));
+      const dotMat=new THREE.PointsMaterial({
+        color:0x42ffb4,
+        size:0.0135,
+        transparent:true,
+        opacity:0.82,
+        sizeAttenuation:true
+      });
+      earthGroup.add(new THREE.Points(dotGeo,dotMat));
+
+      function latLonToVec3(lat,lon,r){
+        const phi=(90-lat)*Math.PI/180;
+        const theta=(lon+180)*Math.PI/180;
+        return new THREE.Vector3(
+          -r*Math.sin(phi)*Math.cos(theta),
+           r*Math.cos(phi),
+           r*Math.sin(phi)*Math.sin(theta)
+        );
+      }
+
+      countries.forEach(country=>{
+        const group=new THREE.Group();
+        const pos=latLonToVec3(country.lat,country.lon,1.015);
+        group.position.copy(pos);
+        group.lookAt(0,0,0);
+
+        const dot=new THREE.Mesh(
+          new THREE.SphereGeometry(0.016,12,12),
+          new THREE.MeshBasicMaterial({color:0x00E676})
+        );
+        group.add(dot);
+
+        const ring=new THREE.Mesh(
+          new THREE.RingGeometry(0.024,0.034,24),
+          new THREE.MeshBasicMaterial({color:0x00E676,transparent:true,opacity:0.72,side:THREE.DoubleSide})
+        );
+        ring.position.z=0.002;
+        group.add(ring);
+
+        const lineGeo=new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(0,0,0),
+          new THREE.Vector3(0,0,0.095)
+        ]);
+        const lineMat=new THREE.LineBasicMaterial({color:0x00E676,transparent:true,opacity:0.55});
+        group.add(new THREE.Line(lineGeo,lineMat));
+
+        earthGroup.add(group);
+        markerGroup[country.key]=group;
+      });
+
+      let rotY=-1.6;
+      let rotX=0.25;
+      let targetRotY=rotY;
+      let targetRotX=rotX;
+      let dragging=false;
+      let lastX=0,lastY=0;
+
+      earthGroup.rotation.y=rotY;
+      earthGroup.rotation.x=rotX;
+
+      function resize(){
+        const w=stage.clientWidth||600;
+        const h=stage.clientHeight||520;
+        renderer.setSize(w,h,false);
+        camera.aspect=w/h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize',resize);
+
+      function onPointerDown(e){
+        dragging=true;
+        lastX=e.clientX;
+        lastY=e.clientY;
+        canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);
+      }
+      function onPointerMove(e){
+        if(!dragging)return;
+        const dx=e.clientX-lastX;
+        const dy=e.clientY-lastY;
+        lastX=e.clientX;
+        lastY=e.clientY;
+        targetRotY+=dx*0.008;
+        targetRotX=Math.max(-0.9,Math.min(0.9,targetRotX+dy*0.006));
+      }
+      function onPointerUp(){ dragging=false; }
+      canvas.addEventListener('pointerdown',onPointerDown);
+      canvas.addEventListener('pointermove',onPointerMove);
+      canvas.addEventListener('pointerup',onPointerUp);
+      canvas.addEventListener('pointercancel',onPointerUp);
+      canvas.addEventListener('pointerleave',()=>{dragging=false;});
+
+      globeApi={
+        focusCountry(country){
+          const v=latLonToVec3(country.lat,country.lon,1);
+          targetRotY=-Math.atan2(v.x,v.z);
+          targetRotX=Math.max(-0.85,Math.min(0.85,country.lat*Math.PI/180*0.72));
+        }
+      };
+
+      const tmp=new THREE.Vector3();
+      const camDir=new THREE.Vector3();
+
+      function updateMarkers(){
+        const w=stage.clientWidth||600;
+        const h=stage.clientHeight||520;
+        camDir.copy(camera.position).normalize();
+
+        countries.forEach(country=>{
+          const el=markerEls[country.key];
+          const group=markerGroup[country.key];
+          if(!el||!group)return;
+
+          tmp.copy(group.position);
+          earthGroup.localToWorld(tmp);
+
+          const normal=tmp.clone().normalize();
+          const facing=normal.dot(camDir);
+
+          const projected=tmp.clone().project(camera);
+          const x=(projected.x*0.5+0.5)*w;
+          const y=(-projected.y*0.5+0.5)*h;
+
+          const isFront=facing>0.08 && projected.z<1;
+          el.classList.toggle('is-back',!isFront);
+
+          el.style.left=(x+country.dx)+'px';
+          el.style.top=(y+country.dy)+'px';
+        });
+      }
+
+      function animate(){
+        requestAnimationFrame(animate);
+
+        if(!dragging){
+          targetRotY+=0.0017;
+        }
+
+        rotY+=(targetRotY-rotY)*0.09;
+        rotX+=(targetRotX-rotX)*0.09;
+
+        earthGroup.rotation.y=rotY;
+        earthGroup.rotation.x=rotX;
+
+        renderer.render(scene,camera);
+        updateMarkers();
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>
